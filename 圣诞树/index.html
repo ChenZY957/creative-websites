@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="一棵由星光与初雪写成的圣诞树。Merry Christmas, 2026.">
+  <meta name="theme-color" content="#030507">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23030607'/%3E%3Cpath d='M32 7l6.2 18.8L57 32l-18.8 6.2L32 57l-6.2-18.8L7 32l18.8-6.2z' fill='%23f2dcb2'/%3E%3C/svg%3E">
+  <title>NOËL · A Little Winter Wish</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <button class="sky-figure" id="sky-deer" type="button" aria-label="点亮星鹿，让星光飞向树顶"><span>点亮星鹿</span></button>
+  <button class="sky-figure" id="sky-bird" type="button" aria-label="点亮飞鸟，让星光飞向树顶"><span>点亮飞鸟</span></button>
+
+  <header class="signature" aria-label="NOËL，一份冬日祝愿">
+    <span class="signature-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M12 1.8v20.4M2.55 6.9l18.9 10.2M21.45 6.9 2.55 17.1" stroke="currentColor" stroke-width=".75" stroke-linecap="round"/>
+        <circle cx="12" cy="12" r="2.2" fill="currentColor" opacity=".9"/>
+      </svg>
+    </span>
+    <p class="signature-copy">
+      <span class="signature-name">NOËL</span>
+      <span class="signature-tag">A WINTER WISH · MMXXVI</span>
+    </p>
+  </header>
+
+  <main class="experience">
+    <section class="hero" aria-labelledby="headline">
+      <p class="eyebrow">
+        <span class="eyebrow-line" aria-hidden="true"></span>
+        <span>A little wish for your winter</span>
+        <span class="eyebrow-line" aria-hidden="true"></span>
+      </p>
+
+      <h1 class="merry" id="headline" aria-label="Merry Christmas">
+        <span class="word" aria-hidden="true">
+          <span class="letter" style="--i:0">M</span><span class="letter" style="--i:1">e</span><span class="letter" style="--i:2">r</span><span class="letter" style="--i:3">r</span><span class="letter" style="--i:4">y</span>
+        </span>
+        <span class="word" aria-hidden="true">
+          <span class="letter" style="--i:5">C</span><span class="letter" style="--i:6">h</span><span class="letter" style="--i:7">r</span><span class="letter" style="--i:8">i</span><span class="letter" style="--i:9">s</span><span class="letter" style="--i:10">t</span><span class="letter" style="--i:11">m</span><span class="letter" style="--i:12">a</span><span class="letter" style="--i:13">s</span>
+        </span>
+      </h1>
+
+      <div class="hero-rule" aria-hidden="true">
+        <span class="rule-line"></span>
+        <span class="rule-star"></span>
+        <span class="rule-line"></span>
+      </div>
+      <p class="hero-sub">TWENTY-FIVE · DECEMBER · MMXXVI</p>
+    </section>
+
+    <section class="wish" aria-live="polite" aria-label="圣诞祝福">
+      <p class="wish-cn">愿这个冬天，有光，有雪，也有一树温柔。</p>
+      <p class="wish-en">MAY YOUR DAYS BE MERRY &amp; BRIGHT</p>
+    </section>
+  </main>
+
+  <p class="hint" aria-hidden="true">
+    <span class="hint-line"></span>
+    <span>树亮起后，轻点两侧星座</span>
+    <span class="hint-line"></span>
+  </p>
+
+  <canvas id="sketch" aria-hidden="true" hidden></canvas>
+  <div class="sketch-guide" id="sketch-guide" hidden>
+    <p id="sketch-help">在夜空画一笔，松开就挂上树。</p>
+    <button type="button" id="sketch-star">挂一颗星</button>
+    <button type="button" id="sketch-undo" hidden>取下上一件</button>
+  </div>
+  <p id="sketch-status" role="status"></p>
+  <button type="button" id="sketch-toggle" aria-pressed="false" aria-controls="sketch-guide">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M3 20c5 1 7-4 5-5-2-1-4 3-1 3 3 0 5-3 7-6M16 3l1.4 4.1L22 9l-4.6 1.5L16 15l-1.5-4.5L10 9l4.5-1.9z" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg><span>画个挂饰</span>
+  </button>
+
+  <nav class="toolbar" aria-label="场景控制">
+    <button class="tool" id="replay" type="button" aria-label="重新播放" data-tip="重新播放">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M20.2 11.2a8.2 8.2 0 1 1-2.5-5.7M20.2 4.1v7h-7" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <button class="tool" id="sound" type="button" aria-label="开启背景音乐" aria-pressed="false" data-tip="开启音乐">
+      <svg class="icon-off" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 9.3v5.4h3.2l4.4 3.6V5.7L7.2 9.3H4Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+        <path d="m15.2 9.3 4.6 5.4m0-5.4-4.6 5.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+      </svg>
+      <svg class="icon-on" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 9.3v5.4h3.2l4.4 3.6V5.7L7.2 9.3H4Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+        <path d="M15.1 8.7a4.7 4.7 0 0 1 0 6.6M17.8 6a8.4 8.4 0 0 1 0 12" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <button class="tool" id="fullscreen" type="button" aria-label="进入全屏" data-tip="全屏">
+      <svg class="icon-expand" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M8.4 4H4v4.4M15.6 4H20v4.4M20 15.6V20h-4.4M4 15.6V20h4.4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <svg class="icon-compress" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 8.4h4.4V4M20 8.4h-4.4V4M15.6 20v-4.4H20M8.4 20v-4.4H4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </nav>
+
+  <noscript>
+    <p class="noscript">请开启 JavaScript，让星光与圣诞树如约出现。</p>
+  </noscript>
+
+  <script src="fir.js"></script>
+  <script src="constellations.js"></script>
+  <script src="ornament-studio.js"></script>
+  <script src="scene.js"></script>
+</body>
+</html>
